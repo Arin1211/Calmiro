@@ -1,0 +1,33 @@
+{
+  "sessions": {
+    "section_eyebrow": "How Sessions Work",
+    "section_title": "Simple, private, and built entirely around you.",
+    "paragraphs": [
+      "Therapy doesn't have to feel complicated or intimidating. Every session is a dedicated space — just for you, with no distractions and no rush.",
+      "We meet online, which means you can join from wherever you feel most comfortable: your room, your car, or anywhere you feel at ease. What happens in the session stays in the session — always.",
+      "Sessions are paid, which reflects the dedicated time, preparation, and care that goes into each one. There are no subscriptions or hidden commitments — you decide the pace."
+    ],
+    "details": {
+      "duration": "45 – 50 minutes",
+      "format": "Online (video call)",
+      "confidentiality": "Strictly private",
+      "type": "Paid, one-on-one"
+    }
+  },
+  "contact": {
+    "section_eyebrow": "Ready When You Are",
+    "heading": "Some conversations change everything. This could be one of them.",
+    "subtext": "There's no pressure, no expectations, and no minimum level of \"serious\" your problem needs to be. If something is weighing on you, it's worth talking about.",
+    "cta_book_label": "Book a Session",
+    "cta_book_url": "https://calendly.com/yourlink",
+    "cta_whatsapp_label": "Enquire on WhatsApp",
+    "cta_whatsapp_number": "91XXXXXXXXXX",
+    "privacy_note": "All enquiries are private. No data is shared. You can reach out anonymously."
+  },
+  "footer": {
+    "name": "Dr. [Your Name]",
+    "email": "hello@yourname.com",
+    "year": "2025",
+    "tagline": "Online therapy · Mental health support · Emotional wellbeing counselling"
+  }
+}

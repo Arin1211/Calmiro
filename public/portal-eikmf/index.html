@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Portal</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- Netlify Identity for login -->
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sage: #7A9E87;
+    --sage-dark: #4A6B56;
+    --sage-pale: #EDF4EF;
+    --ink: #2C2C2C;
+    --ink-soft: #4A4A4A;
+    --ink-muted: #7A7A7A;
+    --cream: #FAF8F4;
+    --white: #FFFFFF;
+    --border: rgba(44,44,44,0.10);
+    --red: #C0392B;
+    --red-pale: #FDF0EF;
+    --serif: 'Georgia', serif;
+    --sans: system-ui, -apple-system, sans-serif;
+  }
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-brand {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .brand-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+  .topbar-right {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .user-chip {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--sage-pale);
+    border: 1px solid rgba(122,158,135,0.3);
+    border-radius: 40px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.78rem;
+    color: var(--sage-dark);
+    font-weight: 500;
+  }
+  .role-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .role-admin { background: #FEF3E2; color: #B7670A; }
+  .role-editor { background: var(--sage-pale); color: var(--sage-dark); }
+  .btn-logout {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-logout:hover { background: var(--cream); color: var(--ink); }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    flex: 1;
+    min-height: calc(100vh - 60px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .sidebar-section {
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .sidebar-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+    padding: 0 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: var(--sans);
+  }
+  .nav-item:hover { background: var(--cream); color: var(--ink); }
+  .nav-item.active {
+    background: var(--sage-pale);
+    color: var(--sage-dark);
+    font-weight: 500;
+  }
+  .nav-icon { font-size: 0.9rem; width: 18px; text-align: center; }
+  .admin-only-item { opacity: 0.4; pointer-events: none; }
+  .admin-only-item.unlocked { opacity: 1; pointer-events: auto; }
+
+  /* ── MAIN ── */
+  .main { padding: 2rem 2.5rem; overflow-y: auto; }
+
+  /* ── LOGIN WALL ── */
+  #login-wall {
+    position: fixed; inset: 0;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200;
+  }
+  .login-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem 3rem;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+  }
+  .login-logo {
+    width: 44px; height: 44px;
+    background: var(--sage-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.2rem;
+  }
+  .login-card h1 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .login-card p {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  .btn-login {
+    display: block;
+    width: 100%;
+    background: var(--sage);
+    color: var(--white);
+    border: none;
+    border-radius: 40px;
+    padding: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: var(--sans);
+  }
+  .btn-login:hover { background: var(--sage-dark); }
+  .login-note {
+    margin-top: 1.25rem;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .page-header h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .page-header p { font-size: 0.83rem; color: var(--ink-muted); }
+  .btn-save {
+    background: var(--sage);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    font-family: var(--sans);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .btn-save:hover { background: var(--sage-dark); }
+  .btn-save:active { transform: scale(0.98); }
+  .btn-save.saving { opacity: 0.7; pointer-events: none; }
+
+  /* ── FIELD GROUPS ── */
+  .field-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .field-section-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .field-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(122,158,135,0.2);
+  }
+  .field {
+    margin-bottom: 1.1rem;
+  }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .field-hint {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+    background: var(--cream);
+    font-family: var(--sans);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122,158,135,0.12);
+    background: var(--white);
+  }
+  .field textarea { min-height: 90px; }
+  .field-char-count {
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ── EXPERTISE CARDS EDITOR ── */
+  .expertise-editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .expertise-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .expertise-item-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--ink);
+    color: var(--white);
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+  #toast.success { background: var(--sage-dark); }
+  #toast.error { background: var(--red); }
+
+  /* ── ACCESS DENIED ── */
+  .access-denied {
+    background: var(--red-pale);
+    border: 1px solid rgba(192,57,43,0.2);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.85rem;
+    color: var(--red);
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── TABS ── */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── PREVIEW STRIP ── */
+  .preview-strip {
+    background: var(--sage-pale);
+    border: 1px solid rgba(122,158,135,0.2);
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+    color: var(--sage-dark);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  /* ── USERS PANEL (admin only) ── */
+  .user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .user-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .user-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink-soft);
+    vertical-align: middle;
+  }
+  .user-table tr:last-child td { border-bottom: none; }
+  .user-table tr:hover td { background: var(--cream); }
+  .invite-form {
+    display: flex; gap: 0.75rem; align-items: center;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .invite-form input {
+    flex: 1; min-width: 200px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.85rem;
+    font-family: var(--sans);
+    background: var(--cream);
+  }
+  .invite-form input:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122,158,135,0.12);
+  }
+  .invite-form select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.85rem;
+    font-family: var(--sans);
+    background: var(--cream);
+    cursor: pointer;
+  }
+  .btn-invite {
+    background: var(--sage);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: background 0.15s;
+  }
+  .btn-invite:hover { background: var(--sage-dark); }
+
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .expertise-editor { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN WALL ═══ -->
+<div id="login-wall">
+  <div class="login-card">
+    <div class="login-logo">🔒</div>
+    <h1>Content Portal</h1>
+    <p>Authorized access only. Sign in with your invited account to manage website content.</p>
+    <button class="btn-login" onclick="netlifyIdentity.open('login')">Sign In to Continue</button>
+    <p class="login-note">
+      No account? You must be invited by the administrator.<br>
+      Self-registration is disabled.
+    </p>
+  </div>
+</div>
+
+<!-- ═══ TOPBAR ═══ -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-dot"></div>
+    Content Portal
+  </div>
+  <div class="topbar-right">
+    <div class="user-chip">
+      <span id="user-email">—</span>
+      <span class="role-badge role-editor" id="role-display">Editor</span>
+    </div>
+    <button class="btn-logout" onclick="handleLogout()">Sign out</button>
+  </div>
+</div>
+
+<!-- ═══ LAYOUT ═══ -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Content</div>
+      <button class="nav-item active" onclick="showPanel('homepage', this)">
+        <span class="nav-icon">🏠</span> Homepage
+      </button>
+      <button class="nav-item" onclick="showPanel('about', this)">
+        <span class="nav-icon">👤</span> About
+      </button>
+      <button class="nav-item" onclick="showPanel('expertise', this)">
+        <span class="nav-icon">💬</span> What I Help With
+      </button>
+      <button class="nav-item" onclick="showPanel('sessions', this)">
+        <span class="nav-icon">📅</span> Sessions
+      </button>
+      <button class="nav-item" onclick="showPanel('contact', this)">
+        <span class="nav-icon">📞</span> Contact & CTA
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Admin Only</div>
+      <button class="nav-item admin-only-item" id="nav-users" onclick="showPanel('users', this)">
+        <span class="nav-icon">👥</span> Manage Users
+      </button>
+      <button class="nav-item admin-only-item" id="nav-settings" onclick="showPanel('settings', this)">
+        <span class="nav-icon">⚙️</span> Settings
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Site</div>
+      <button class="nav-item" onclick="window.open('/', '_blank')">
+        <span class="nav-icon">↗</span> View Live Site
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- ── HOMEPAGE PANEL ── -->
+    <div class="panel active" id="panel-homepage">
+      <div class="page-header">
+        <div>
+          <h2>Homepage</h2>
+          <p>Edit the hero section, headline, subheading, and button text.</p>
+        </div>
+        <button class="btn-save" onclick="saveSection('homepage', this)">
+          💾 Save Changes
+        </button>
+      </div>
+
+      <div class="preview-strip">
+        💡 Changes here update the very first thing visitors see on your website.
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Hero Headline</div>
+        <div class="field">
+          <label>Main Headline</label>
+          <div class="field-hint">The large text at the top of your page. Keep it under 12 words.</div>
+          <textarea id="hp-headline" oninput="updateCount(this, 'hp-headline-count')">Feeling overwhelmed, lost, or stretched thin? You don't have to carry it alone.</textarea>
+          <div class="field-char-count"><span id="hp-headline-count">78</span> characters</div>
+        </div>
+        <div class="field">
+          <label>Subheading</label>
+          <div class="field-hint">The supporting line below the headline. 1–2 sentences max.</div>
+          <textarea id="hp-sub" oninput="updateCount(this, 'hp-sub-count')">One-on-one therapy sessions built around you — your pace, your words, your story. A private, judgment-free space to finally feel heard.</textarea>
+          <div class="field-char-count"><span id="hp-sub-count">136</span> characters</div>
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Buttons</div>
+        <div class="field">
+          <label>Primary Button Text</label>
+          <input type="text" id="hp-btn1" value="Book a Session">
+        </div>
+        <div class="field">
+          <label>Primary Button Link (URL)</label>
+          <input type="url" id="hp-btn1-url" placeholder="https://calendly.com/yourlink" value="">
+        </div>
+        <div class="field">
+          <label>WhatsApp Button Text</label>
+          <input type="text" id="hp-btn2" value="Enquire on WhatsApp">
+        </div>
+        <div class="field">
+          <label>WhatsApp Number</label>
+          <div class="field-hint">Include country code. Example: 919876543210 (no + sign)</div>
+          <input type="text" id="hp-whatsapp" placeholder="919876543210" value="">
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Pull Quote (Hero Card)</div>
+        <div class="field">
+          <label>Quote Text</label>
+          <textarea id="hp-quote">Growth doesn't happen in silence — it happens in a space where you feel safe enough to speak.</textarea>
+        </div>
+        <div class="field">
+          <label>Quote Attribution</label>
+          <input type="text" id="hp-quote-attr" value="Dr. [Your Name], Psychologist">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ABOUT PANEL ── -->
+    <div class="panel" id="panel-about">
+      <div class="page-header">
+        <div>
+          <h2>About Section</h2>
+          <p>Edit your name, title, and bio paragraphs.</p>
+        </div>
+        <button class="btn-save" onclick="saveSection('about', this)">
+          💾 Save Changes
+        </button>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Identity</div>
+        <div class="field">
+          <label>Your Full Name</label>
+          <input type="text" id="ab-name" placeholder="Dr. Priya Sharma">
+        </div>
+        <div class="field">
+          <label>Professional Title</label>
+          <input type="text" id="ab-title" value="Licensed Psychologist · Online Counselling">
+        </div>
+        <div class="field">
+          <label>Section Headline</label>
+          <input type="text" id="ab-headline" value="Trained to listen. Here to help you feel whole.">
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Bio Paragraphs</div>
+        <div class="field">
+          <label>Paragraph 1</label>
+          <textarea id="ab-p1">I became a psychologist because I understood, early on, that the mind needs as much care as the body — and that most people go through their hardest moments without a safe place to put the weight down.</textarea>
+        </div>
+        <div class="field">
+          <label>Paragraph 2</label>
+          <textarea id="ab-p2">During my training, I worked with people navigating anxiety, burnout, self-doubt, and deep emotional exhaustion. What I noticed wasn't just their pain — it was how much relief came simply from being truly heard without judgment, without being rushed toward an answer.</textarea>
+        </div>
+        <div class="field">
+          <label>Paragraph 3</label>
+          <textarea id="ab-p3">That experience shaped everything I do. I realized people don't always need fixing. They need a space that's genuinely theirs — to slow down, to think out loud, and to reconnect with what they actually want and feel.</textarea>
+        </div>
+        <div class="field">
+          <label>Paragraph 4</label>
+          <textarea id="ab-p4">That's what I've built my practice around: a quiet, private corner of the internet where you can show up exactly as you are. No performance required.</textarea>
+        </div>
+        <div class="field">
+          <label>Closing Line (Bold)</label>
+          <input type="text" id="ab-closing" value="Psychology became a passion. Helping people became a purpose.">
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Stat Card</div>
+        <div class="field">
+          <label>Number (e.g. "50+")</label>
+          <input type="text" id="ab-stat-num" value="50+">
+        </div>
+        <div class="field">
+          <label>Label</label>
+          <input type="text" id="ab-stat-label" value="Clients Supported">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EXPERTISE PANEL ── -->
+    <div class="panel" id="panel-expertise">
+      <div class="page-header">
+        <div>
+          <h2>What I Help With</h2>
+          <p>Edit the title and description for each area of focus.</p>
+        </div>
+        <button class="btn-save" onclick="saveSection('expertise', this)">
+          💾 Save Changes
+        </button>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Section Headline</div>
+        <div class="field">
+          <label>Headline</label>
+          <input type="text" id="ex-headline" value="You don't have to name it perfectly. That's what we figure out together.">
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Expertise Cards</div>
+        <div class="expertise-editor">
+          <div class="expertise-item">
+            <div class="expertise-item-title">Card 1</div>
+            <div class="field"><label>Title</label><input type="text" id="ex-1-title" value="Overthinking"></div>
+            <div class="field"><label>Description</label><textarea id="ex-1-desc">When your mind won't quiet down — running loops, second-guessing, replaying things that already happened. We work on breaking the cycle, not suppressing it.</textarea></div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-item-title">Card 2</div>
+            <div class="field"><label>Title</label><input type="text" id="ex-2-title" value="Stress & Burnout"></div>
+            <div class="field"><label>Description</label><textarea id="ex-2-desc">When the exhaustion goes beyond tiredness — when you've given so much that there's little left for yourself. Therapy helps you find your ground again.</textarea></div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-item-title">Card 3</div>
+            <div class="field"><label>Title</label><input type="text" id="ex-3-title" value="Depression & Emotional Lows"></div>
+            <div class="field"><label>Description</label><textarea id="ex-3-desc">Persistent sadness, low motivation, or feeling disconnected from life. A confidential space to process what's underneath and slowly find your way back.</textarea></div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-item-title">Card 4</div>
+            <div class="field"><label>Title</label><input type="text" id="ex-4-title" value="Confidence & Self-Doubt"></div>
+            <div class="field"><label>Description</label><textarea id="ex-4-desc">Feeling like you're not enough — or that others see something in you that you can't see yourself. We gently challenge the stories that hold you back.</textarea></div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-item-title">Card 5</div>
+            <div class="field"><label>Title</label><input type="text" id="ex-5-title" value="Life Clarity & Direction"></div>
+            <div class="field"><label>Description</label><textarea id="ex-5-desc">Feeling stuck, uncertain about what's next, or like you're moving through life without a clear sense of why. Therapy can help you find your own answers.</textarea></div>
+          </div>
+          <div class="expertise-item">
+            <div class="expertise-item-title">Card 6</div>
+            <div class="field"><label>Title</label><input type="text" id="ex-6-title" value="Anxiety & Worry"></div>
+            <div class="field"><label>Description</label><textarea id="ex-6-desc">The constant hum of worry, physical tension, or dread about things you can't control. We build tools to help anxiety feel less like it's running the show.</textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SESSIONS PANEL ── -->
+    <div class="panel" id="panel-sessions">
+      <div class="page-header">
+        <div>
+          <h2>Sessions</h2>
+          <p>Edit session details, duration, format, and pricing info.</p>
+        </div>
+        <button class="btn-save" onclick="saveSection('sessions', this)">
+          💾 Save Changes
+        </button>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Session Details</div>
+        <div class="field">
+          <label>Duration</label>
+          <input type="text" id="se-duration" value="45 – 50 minutes">
+        </div>
+        <div class="field">
+          <label>Format</label>
+          <input type="text" id="se-format" value="Online (video call)">
+        </div>
+        <div class="field">
+          <label>Confidentiality Label</label>
+          <input type="text" id="se-conf" value="Strictly private">
+        </div>
+        <div class="field">
+          <label>Session Type Label</label>
+          <input type="text" id="se-type" value="Paid, one-on-one">
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Section Text</div>
+        <div class="field">
+          <label>Headline</label>
+          <input type="text" id="se-headline" value="Simple, private, and built entirely around you.">
+        </div>
+        <div class="field">
+          <label>Body Paragraph 1</label>
+          <textarea id="se-p1">Therapy doesn't have to feel complicated or intimidating. Every session is a dedicated space — just for you, with no distractions and no rush.</textarea>
+        </div>
+        <div class="field">
+          <label>Body Paragraph 2</label>
+          <textarea id="se-p2">We meet online, which means you can join from wherever you feel most comfortable: your room, your car, or anywhere you feel at ease. What happens in the session stays in the session — always.</textarea>
+        </div>
+        <div class="field">
+          <label>Body Paragraph 3</label>
+          <textarea id="se-p3">Sessions are paid, which reflects the dedicated time, preparation, and care that goes into each one. There are no subscriptions or hidden commitments — you decide the pace.</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONTACT PANEL ── -->
+    <div class="panel" id="panel-contact">
+      <div class="page-header">
+        <div>
+          <h2>Contact & CTA</h2>
+          <p>Edit the closing section, booking link, and contact details.</p>
+        </div>
+        <button class="btn-save" onclick="saveSection('contact', this)">
+          💾 Save Changes
+        </button>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Closing CTA Section</div>
+        <div class="field">
+          <label>Headline</label>
+          <input type="text" id="ct-headline" value="Some conversations change everything. This could be one of them.">
+        </div>
+        <div class="field">
+          <label>Supporting Text</label>
+          <textarea id="ct-body">There's no pressure, no expectations, and no minimum level of "serious" your problem needs to be. If something is weighing on you, it's worth talking about.</textarea>
+        </div>
+        <div class="field">
+          <label>Privacy Note (small text below buttons)</label>
+          <input type="text" id="ct-note" value="All enquiries are private. No data is shared. You can reach out anonymously.">
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Links & Contact</div>
+        <div class="field">
+          <label>Booking Link (Calendly or similar)</label>
+          <input type="url" id="ct-booking" placeholder="https://calendly.com/yourlink">
+        </div>
+        <div class="field">
+          <label>WhatsApp Number</label>
+          <div class="field-hint">Country code + number, no + sign. Example: 919876543210</div>
+          <input type="text" id="ct-whatsapp" placeholder="919876543210">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="ct-email" placeholder="hello@yourname.com">
+        </div>
+      </div>
+
+      <div class="field-section">
+        <div class="field-section-title">Footer</div>
+        <div class="field">
+          <label>Footer Name / Copyright</label>
+          <input type="text" id="ct-footer" value="Dr. [Your Name] · All rights reserved.">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USERS PANEL (admin only) ── -->
+    <div class="panel" id="panel-users">
+      <div class="page-header">
+        <div>
+          <h2>Manage Users</h2>
+          <p>Invite editors and manage who can access this portal. Admin only.</p>
+        </div>
+      </div>
+      <div id="access-denied-banner" class="access-denied" style="display:none;">
+        🔒 This section is only accessible to administrators.
+      </div>
+      <div id="users-content">
+        <div class="field-section">
+          <div class="field-section-title">Active Users</div>
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <tr><td colspan="3" style="color:var(--ink-muted); font-size:0.83rem; padding:1rem;">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="field-section">
+          <div class="field-section-title">Invite New User</div>
+          <p style="font-size:0.83rem; color:var(--ink-muted); margin-bottom:1rem;">
+            An invitation email will be sent. They must use the link in the email to set their password.
+            Self-registration is disabled — only invited users can access this portal.
+          </p>
+          <div class="invite-form">
+            <input type="email" id="invite-email" placeholder="colleague@email.com">
+            <select id="invite-role">
+              <option value="editor">Editor — can edit content</option>
+              <option value="admin">Admin — full access</option>
+            </select>
+            <button class="btn-invite" onclick="inviteUser()">Send Invite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS PANEL (admin only) ── -->
+    <div class="panel" id="panel-settings">
+      <div class="page-header">
+        <div>
+          <h2>Settings</h2>
+          <p>Site-wide configuration. Admin only.</p>
+        </div>
+        <button class="btn-save" onclick="saveSection('settings', this)">
+          💾 Save Settings
+        </button>
+      </div>
+      <div id="settings-denied" class="access-denied" style="display:none;">
+        🔒 This section is only accessible to administrators.
+      </div>
+      <div id="settings-content">
+        <div class="field-section">
+          <div class="field-section-title">Site Identity</div>
+          <div class="field">
+            <label>Site Title (browser tab)</label>
+            <input type="text" id="st-title" value="Dr. [Your Name] | Online Therapy & Mental Health Support">
+          </div>
+          <div class="field">
+            <label>Meta Description (Google preview)</label>
+            <div class="field-hint">Keep under 160 characters for best SEO.</div>
+            <textarea id="st-meta">Online therapy and mental health counselling — a private, judgment-free space to work through stress, anxiety, emotional lows, and life's hardest questions.</textarea>
+            <div class="field-char-count"><span id="st-meta-count">157</span> / 160 characters</div>
+          </div>
+        </div>
+        <div class="field-section">
+          <div class="field-section-title">Secret Portal Path</div>
+          <div class="field">
+            <label>Current Path</label>
+            <div class="field-hint">⚠️ Changing this requires updating netlify.toml and redeploying. Do not share this with anyone.</div>
+            <input type="text" value="/portal-eikmf" readonly style="background:#f0f0f0; color:var(--ink-muted); cursor:not-allowed;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ── STATE ──
+let currentUser = null;
+let currentRole = 'editor';
+
+// ── NETLIFY IDENTITY ──
+netlifyIdentity.on('init', user => {
+  if (user) {
+    handleAuth(user);
+  }
+});
+
+netlifyIdentity.on('login', user => {
+  netlifyIdentity.close();
+  handleAuth(user);
+});
+
+netlifyIdentity.on('logout', () => {
+  currentUser = null;
+  document.getElementById('login-wall').style.display = 'flex';
+});
+
+function handleAuth(user) {
+  currentUser = user;
+  const roles = user.app_metadata?.roles || [];
+  currentRole = roles.includes('admin') ? 'admin' : 'editor';
+
+  // Hide login wall
+  document.getElementById('login-wall').style.display = 'none';
+
+  // Update topbar
+  document.getElementById('user-email').textContent = user.email;
+  const badge = document.getElementById('role-display');
+  badge.textContent = currentRole === 'admin' ? 'Admin' : 'Editor';
+  badge.className = 'role-badge ' + (currentRole === 'admin' ? 'role-admin' : 'role-editor');
+
+  // Unlock admin sections
+  if (currentRole === 'admin') {
+    document.getElementById('nav-users').classList.add('unlocked');
+    document.getElementById('nav-settings').classList.add('unlocked');
+  }
+
+  loadSavedContent();
+}
+
+function handleLogout() {
+  netlifyIdentity.logout();
+}
+
+// ── PANEL NAVIGATION ──
+function showPanel(name, btn) {
+  // Check access
+  if ((name === 'users' || name === 'settings') && currentRole !== 'admin') {
+    showToast('Admin access required', 'error');
+    if (name === 'users') document.getElementById('access-denied-banner').style.display = 'flex';
+    if (name === 'settings') document.getElementById('settings-denied').style.display = 'flex';
+  } else {
+    if (name === 'users') document.getElementById('access-denied-banner').style.display = 'none';
+    if (name === 'settings') document.getElementById('settings-denied').style.display = 'none';
+  }
+
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+
+  if (name === 'users' && currentRole === 'admin') loadUsers();
+}
+
+// ── CHAR COUNTER ──
+function updateCount(el, countId) {
+  document.getElementById(countId).textContent = el.value.length;
+}
+
+// Init char counts
+document.querySelectorAll('[oninput]').forEach(el => {
+  const match = el.getAttribute('oninput').match(/updateCount\(this, '(.+?)'\)/);
+  if (match) document.getElementById(match[1]).textContent = el.value.length;
+});
+
+// ── SAVE (localStorage simulation — in production this pushes to Netlify CMS / GitHub API) ──
+function saveSection(section, btn) {
+  btn.classList.add('saving');
+  btn.textContent = '⏳ Saving...';
+
+  const data = collectSectionData(section);
+  try {
+    const existing = JSON.parse(localStorage.getItem('site-content') || '{}');
+    existing[section] = data;
+    localStorage.setItem('site-content', JSON.stringify(existing));
+    showToast('Changes saved successfully', 'success');
+  } catch(e) {
+    showToast('Save failed — please try again', 'error');
+  }
+
+  setTimeout(() => {
+    btn.classList.remove('saving');
+    btn.innerHTML = '💾 Save Changes';
+  }, 1200);
+}
+
+function collectSectionData(section) {
+  const fields = {};
+  document.querySelectorAll(`#panel-${section} input, #panel-${section} textarea, #panel-${section} select`).forEach(el => {
+    if (el.id) fields[el.id] = el.value;
+  });
+  return fields;
+}
+
+function loadSavedContent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('site-content') || '{}');
+    Object.values(saved).forEach(section => {
+      Object.entries(section).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    });
+  } catch(e) {}
+}
+
+// ── MOCK USER TABLE (in production, calls Netlify Identity API) ──
+function loadUsers() {
+  const tbody = document.getElementById('users-tbody');
+  const mockUsers = [
+    { email: currentUser?.email || 'you@example.com', role: 'admin', status: 'Active' },
+  ];
+  tbody.innerHTML = mockUsers.map(u => `
+    <tr>
+      <td>${u.email}</td>
+      <td><span class="role-badge ${u.role === 'admin' ? 'role-admin' : 'role-editor'}">${u.role}</span></td>
+      <td style="color:var(--sage-dark); font-size:0.8rem;">● ${u.status}</td>
+    </tr>
+  `).join('');
+}
+
+function inviteUser() {
+  const email = document.getElementById('invite-email').value;
+  const role = document.getElementById('invite-role').value;
+  if (!email || !email.includes('@')) {
+    showToast('Enter a valid email address', 'error');
+    return;
+  }
+  // In production: POST to Netlify Identity /.netlify/identity/admin/users
+  showToast(`Invite sent to ${email} as ${role}`, 'success');
+  document.getElementById('invite-email').value = '';
+}
+
+// ── TOAST ──
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `show ${type}`;
+  setTimeout(() => { t.className = ''; }, 3000);
+}
+
+// ── META COUNT ──
+const metaField = document.getElementById('st-meta');
+if (metaField) {
+  metaField.addEventListener('input', () => {
+    document.getElementById('st-meta-count').textContent = metaField.value.length;
+  });
+}
+</script>
+</body>
+</html>

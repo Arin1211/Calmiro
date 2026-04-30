@@ -1,0 +1,42 @@
+{
+  "section_eyebrow": "What I Help With",
+  "section_title": "You don't have to name it perfectly. That's what we figure out together.",
+  "cards": [
+    {
+      "id": "overthinking",
+      "icon": "🌀",
+      "name": "Overthinking",
+      "description": "When your mind won't quiet down — running loops, second-guessing, replaying things that already happened. We work on breaking the cycle, not suppressing it."
+    },
+    {
+      "id": "burnout",
+      "icon": "🔥",
+      "name": "Stress & Burnout",
+      "description": "When the exhaustion goes beyond tiredness — when you've given so much that there's little left for yourself. Therapy helps you find your ground again."
+    },
+    {
+      "id": "depression",
+      "icon": "🌧",
+      "name": "Depression & Emotional Lows",
+      "description": "Persistent sadness, low motivation, or feeling disconnected from life. A confidential space to process what's underneath and slowly find your way back."
+    },
+    {
+      "id": "confidence",
+      "icon": "🪞",
+      "name": "Confidence & Self-Doubt",
+      "description": "Feeling like you're not enough — or that others see something in you that you can't see yourself. We gently challenge the stories that hold you back."
+    },
+    {
+      "id": "clarity",
+      "icon": "🧭",
+      "name": "Life Clarity & Direction",
+      "description": "Feeling stuck, uncertain about what's next, or like you're moving through life without a clear sense of why. Therapy can help you find your own answers."
+    },
+    {
+      "id": "anxiety",
+      "icon": "😰",
+      "name": "Anxiety & Worry",
+      "description": "The constant hum of worry, physical tension, or dread about things you can't control. We build tools to help anxiety feel less like it's running the show."
+    }
+  ]
+}

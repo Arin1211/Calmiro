@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workspace</title>
+<!-- No meta description — this page should not be indexed -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<script src="https://unpkg.com/netlify-identity-widget@1/build/netlify-identity-widget.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sage: #7A9E87; --sage-dark: #4A6B56; --sage-pale: #EDF4EF;
+    --ink: #2C2C2C; --ink-soft: #4A4A4A; --ink-muted: #7A7A7A;
+    --cream: #FAF8F4; --white: #FFFFFF; --border: rgba(44,44,44,0.10);
+    --red: #DC3545; --red-pale: #FDF2F2;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  body { font-family: var(--sans); background: var(--cream); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+
+  .portal-wrap { width: 100%; max-width: 440px; }
+
+  .portal-logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--ink); text-align: center; margin-bottom: 0.5rem; }
+  .portal-sub { font-size: 0.8rem; text-align: center; color: var(--ink-muted); margin-bottom: 2.5rem; letter-spacing: 0.05em; }
+
+  .portal-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; }
+
+  .status-dot-wrap { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .status-text { font-size: 0.75rem; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+
+  #login-area { text-align: center; }
+  #login-area p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 1.75rem; }
+
+  .btn { display: inline-block; padding: 0.8rem 2rem; border-radius: 40px; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; border: none; font-family: var(--sans); }
+  .btn-sage { background: var(--sage); color: var(--white); }
+  .btn-sage:hover { background: var(--sage-dark); transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink-soft); }
+  .btn-outline:hover { background: var(--cream); }
+
+  #user-area { display: none; }
+  .user-greeting { font-size: 1rem; color: var(--ink); margin-bottom: 0.4rem; font-weight: 500; }
+  .user-role-badge { display: inline-block; background: var(--sage-pale); color: var(--sage-dark); border: 1px solid rgba(122,158,135,0.3); border-radius: 4px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; padding: 0.2rem 0.6rem; margin-bottom: 1.5rem; }
+
+  .editor-sections { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .editor-section-btn { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); cursor: pointer; text-decoration: none; color: var(--ink); font-size: 0.88rem; font-weight: 500; transition: background 0.15s, border-color 0.15s; }
+  .editor-section-btn:hover { background: var(--sage-pale); border-color: rgba(122,158,135,0.3); }
+  .section-label { display: flex; align-items: center; gap: 0.6rem; }
+  .section-icon { font-size: 1rem; }
+  .arrow { color: var(--ink-muted); font-size: 0.75rem; }
+
+  .logout-row { text-align: center; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .logout-btn { background: none; border: none; color: var(--ink-muted); font-size: 0.8rem; cursor: pointer; letter-spacing: 0.04em; font-family: var(--sans); }
+  .logout-btn:hover { color: var(--red); }
+
+  #error-msg { display: none; background: var(--red-pale); border: 1px solid rgba(220,53,69,0.2); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--red); margin-top: 1rem; text-align: center; }
+
+  #loading-msg { font-size: 0.82rem; color: var(--ink-muted); margin-top: 1rem; text-align: center; }
+
+  .security-note { margin-top: 1.5rem; text-align: center; font-size: 0.72rem; color: var(--ink-muted); line-height: 1.6; }
+  .security-note span { display: inline-block; margin: 0 0.4rem; }
+</style>
+</head>
+<body>
+
+<div class="portal-wrap">
+  <div class="portal-logo">Content Workspace</div>
+  <div class="portal-sub">Dr. [Your Name] · Practice Website</div>
+
+  <div class="portal-card">
+    <div class="status-dot-wrap">
+      <span class="status-dot"></span>
+      <span class="status-text">Secure · Private · Authenticated</span>
+    </div>
+
+    <!-- LOGIN STATE -->
+    <div id="login-area">
+      <p>This workspace is private and invitation-only.<br>Sign in with your authorised account to continue.</p>
+      <button class="btn btn-sage" onclick="netlifyIdentity.open('login')">Sign In to Your Account</button>
+      <div id="loading-msg" style="display:none;">Verifying your credentials…</div>
+      <div id="error-msg">Access denied. This account is not authorised to edit this site.</div>
+    </div>
+
+    <!-- LOGGED IN STATE — shown after auth -->
+    <div id="user-area">
+      <div class="user-greeting" id="greeting">Welcome back</div>
+      <div class="user-role-badge" id="role-badge">Editor</div>
+
+      <div class="editor-sections" id="editor-sections">
+        <a class="editor-section-btn" href="/cms-editor.html?section=homepage">
+          <span class="section-label"><span class="section-icon">🏠</span> Homepage — Headline & Subtext</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="editor-section-btn" href="/cms-editor.html?section=about">
+          <span class="section-label"><span class="section-icon">👤</span> About — Bio & Photo</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="editor-section-btn" href="/cms-editor.html?section=expertise">
+          <span class="section-label"><span class="section-icon">🧠</span> What I Help With — Cards</span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="editor-section-btn" href="/cms-editor.html?section=sessions">
+          <span class="section-label"><span class="section-icon">📅</span> Sessions & Contact Details</span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+
+      <!-- Admin-only section — hidden for editor role -->
+      <div id="admin-only-section" style="display:none;">
+        <a class="editor-section-btn" href="/cms-editor.html?section=users" style="border-color:rgba(196,133,106,0.3);background:var(--clay-pale,#FAF3EF);">
+          <span class="section-label"><span class="section-icon">👥</span> Manage Users & Access</span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+
+      <div class="logout-row">
+        <button class="logout-btn" onclick="handleLogout()">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="security-note">
+    <span>🔒 End-to-end encrypted</span>
+    <span>·</span>
+    <span>Session expires automatically</span>
+    <span>·</span>
+    <span>All actions are logged</span>
+  </div>
+</div>
+
+<script>
+  // Netlify Identity — role-based access control
+  netlifyIdentity.on('init', user => {
+    if (user) showUserArea(user);
+  });
+
+  netlifyIdentity.on('login', user => {
+    document.getElementById('loading-msg').style.display = 'block';
+    setTimeout(() => {
+      const roles = user.app_metadata?.roles || [];
+      if (roles.includes('editor') || roles.includes('admin')) {
+        showUserArea(user);
+      } else {
+        // User authenticated but no valid role — deny access
+        netlifyIdentity.logout();
+        document.getElementById('loading-msg').style.display = 'none';
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    }, 800);
+  });
+
+  netlifyIdentity.on('logout', () => {
+    document.getElementById('user-area').style.display = 'none';
+    document.getElementById('login-area').style.display = 'block';
+    document.getElementById('error-msg').style.display = 'none';
+  });
+
+  function showUserArea(user) {
+    document.getElementById('login-area').style.display = 'none';
+    document.getElementById('loading-msg').style.display = 'none';
+    document.getElementById('user-area').style.display = 'block';
+
+    const name = user.user_metadata?.full_name || user.email.split('@')[0];
+    const roles = user.app_metadata?.roles || [];
+    const isAdmin = roles.includes('admin');
+    const roleLabel = isAdmin ? 'Admin' : 'Editor';
+
+    document.getElementById('greeting').textContent = 'Welcome back, ' + name;
+    document.getElementById('role-badge').textContent = roleLabel;
+
+    // Show admin-only controls only to admins
+    if (isAdmin) {
+      document.getElementById('admin-only-section').style.display = 'block';
+    }
+  }
+
+  function handleLogout() {
+    if (confirm('Sign out of the workspace?')) {
+      netlifyIdentity.logout();
+    }
+  }
+</script>
+</body>
+</html>
