@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────
+#  NETLIFY CONFIGURATION
+#  Dr. [Your Name] — Psychology Practice Website
+# ─────────────────────────────────────────────
+
+[build]
+  publish = "public"
+  command = "echo 'Static site — no build step needed'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options          = "DENY"
+    X-XSS-Protection         = "1; mode=block"
+    X-Content-Type-Options   = "nosniff"
+    Referrer-Policy          = "strict-origin-when-cross-origin"
+    Permissions-Policy       = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[redirects]]
+  from   = "/admin"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/login"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/wp-admin"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/dashboard"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/cms"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/portal-eikmf/editor/*"
+  to     = "/portal-eikmf/editor/:splat"
+  status = 200
+  conditions = {Role = ["editor", "admin"]}
+
+[[redirects]]
+  from   = "/portal-eikmf/users/*"
+  to     = "/portal-eikmf/users/:splat"
+  status = 200
+  conditions = {Role = ["admin"]}
+
+[[redirects]]
+  from   = "/portal-eikmf/*"
+  to     = "/portal-eikmf/index.html"
+  status = 200
+
+[[redirects]]
+  from   = "/"
+  to     = "/index.html"
+  status = 200
+
+[context.production.environment]
+  NETLIFY_IDENTITY_ROLES = "admin,editor"
