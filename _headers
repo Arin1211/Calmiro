@@ -1,0 +1,4 @@
+# CDN-level password gate — applied BEFORE any page loads
+# This is Netlify's HTTP Basic Auth — separate from Identity login
+/portal-eikmf/*
+  Basic-Auth: editor:gate-10nv6 admin:gate-10nv6
