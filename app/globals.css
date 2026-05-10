@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom properties ─────────────────────────────────────── */
+:root {
+  --color-bg:        #FAF7F2;
+  --color-sage:      #7A9E7E;
+  --color-clay:      #C49570;
+  --color-ink:       #2A2520;
+  --color-ink-muted: #6B6560;
+  --color-card-bg:   rgba(255,255,255,0.62);
+  --border-glass:    rgba(255,255,255,0.45);
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Reduced-motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background-color: #B4C9B0;
+  color: #2A2520;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: #F4EFE6; }
+::-webkit-scrollbar-thumb  { background: #B4C9B0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #7A9E7E; }
+
+/* ── Glass card utility ────────────────────────────────────── */
+@layer components {
+  .glass-card {
+    background: var(--color-card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 8px 40px rgba(42,37,32,0.09),
+      0 1px 4px rgba(42,37,32,0.04),
+      inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .glass-card-dark {
+    background: rgba(42,37,32,0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 1.25rem;
+  }
+
+  /* 3-D tilt base – JS adds perspective via inline style */
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+  }
+
+  /* Organic blob shape */
+  .blob {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  /* Gradient text */
+  .text-gradient-sage {
+    background: linear-gradient(135deg, #62876A 0%, #8FB08A 60%, #C49570 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #2A2520 0%, #62876A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section spacing */
+  .section-pad {
+    @apply py-8 md:py-12 px-4;
+  }
+
+  /* Accordion */
+  .accordion-body {
+    overflow: hidden;
+  }
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(3deg); }
+}
+@keyframes floatMid {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-12px) rotate(-2deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.65; }
+  50%       { transform: scale(1.07); opacity: 1;    }
+}
+@keyframes driftX {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(12px); }
+}
+@keyframes orbPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(122,158,126,0.25); }
+  50%       { box-shadow: 0 0 0 24px rgba(122,158,126,0); }
+}
+
+.animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+.animate-float-mid  { animation: floatMid  9s ease-in-out infinite; }
+.animate-breathe    { animation: breathe   6s ease-in-out infinite; }
+.animate-drift-x    { animation: driftX    8s ease-in-out infinite; }
+.animate-orb-pulse  { animation: orbPulse  3s ease-in-out infinite; }
