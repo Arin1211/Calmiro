@@ -138,7 +138,7 @@ export default function SessionSteps() {
           className="mt-6 text-center"
         >
           <p className="text-ink-400 text-sm">
-            Not sure you're ready? That's okay too.{" "}
+            Not sure you&apos;re ready? That&apos;s okay too.{" "}
             <a
               href="https://wa.me/918317434946"
               target="_blank"

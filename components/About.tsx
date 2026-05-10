@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import Image from "next/image";
 
 /* ── 3-D tilt card ─────────────────────────────────────────── */
 function TiltCard({ children }: { children: React.ReactNode }) {
@@ -163,18 +162,18 @@ export default function About() {
             className="space-y-6"
           >
             <p className="text-lg text-ink-700 leading-relaxed">
-              Hi, I'm Bhumika — and I believe that the courage to say{" "}
-              <em className="font-medium text-ink-900 not-italic">"something isn't right"</em> is
+              Hi, I&apos;m Bhumika — and I believe that the courage to say{" "}
+              <em className="font-medium text-ink-900 not-italic">&quot;something isn&apos;t right&quot;</em> is
               one of the bravest things a person can do.
             </p>
             <p className="text-ink-500 leading-relaxed">
-              My work is grounded in the belief that healing isn't about being fixed — it's about
-              being understood. In our sessions, there's no agenda, no rush, and no judgment. We
-              move at your pace, and we go only where you're ready to go.
+              My work is grounded in the belief that healing isn&apos;t about being fixed — it&apos;s about
+              being understood. In our sessions, there&apos;s no agenda, no rush, and no judgment. We
+              move at your pace, and we go only where you&apos;re ready to go.
             </p>
             <p className="text-ink-500 leading-relaxed">
-              Whether you're navigating something acute or carrying a quiet weight you've lived
-              with for years, I'm here to hold that space with you — with warmth, clarity, and
+              Whether you&apos;re navigating something acute or carrying a quiet weight you&apos;ve lived
+              with for years, I&apos;m here to hold that space with you — with warmth, clarity, and
               complete confidentiality.
             </p>
 

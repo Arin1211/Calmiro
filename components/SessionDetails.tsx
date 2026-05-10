@@ -46,7 +46,7 @@ export default function SessionDetails() {
             <p className="text-ink-500 leading-relaxed mb-6">
               Each session is fully private, judgment-free, and structured around what you need
               that day — not a fixed script. Whether you want to talk, process, reflect, or just
-              be heard, that's where we begin.
+              be heard, that&apos;s where we begin.
             </p>
             <p className="text-ink-400 text-sm leading-relaxed mb-8">
               Couple and relationship counselling is also available for those navigating relational

@@ -60,7 +60,7 @@ export default function FinalCTA() {
         >
           The first step is often the hardest.
           <br />
-          <em className="not-italic opacity-80">We'll take it together.</em>
+          <em className="not-italic opacity-80">We&apos;ll take it together.</em>
         </motion.h2>
 
         {/* Sub-copy */}
@@ -71,8 +71,8 @@ export default function FinalCTA() {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="text-white/80 text-lg leading-relaxed mb-7 max-w-xl mx-auto"
         >
-          You don't have to have it figured out before reaching out. Uncertainty, hesitation,
-          or just a feeling that something needs to change — that's enough of a reason to begin.
+          You don&apos;t have to have it figured out before reaching out. Uncertainty, hesitation,
+          or just a feeling that something needs to change — that&apos;s enough of a reason to begin.
         </motion.p>
 
         {/* CTAs */}

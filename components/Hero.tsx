@@ -192,8 +192,8 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="text-ink-500 text-base leading-relaxed mb-6 max-w-md"
             >
-              Whatever you're carrying — anxiety, numbness, confusion, or just a quiet heaviness
-              you can't explain — this is a space where you can put it down. Together.
+              Whatever you&apos;re carrying — anxiety, numbness, confusion, or just a quiet heaviness
+              you can&apos;t explain — this is a space where you can put it down. Together.
             </motion.p>
 
             {/* CTAs */}
@@ -244,7 +244,7 @@ export default function Hero() {
 
           {/* Right — 3-D visual */}
           <motion.div
-            className="order-1 lg:order-2 flex justify-center"
+            className="order-1 lg:order-2 hidden lg:flex justify-center"
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}

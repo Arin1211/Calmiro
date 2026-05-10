@@ -111,10 +111,10 @@ export default function ExpertiseCards() {
             id="expertise-heading"
             className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] text-ink-900 leading-snug mb-4"
           >
-            You don't need a diagnosis to deserve support
+            You don&apos;t need a diagnosis to deserve support
           </h2>
           <p className="text-ink-500 text-lg leading-relaxed">
-            If something feels hard — even if you can't name it — it matters. Here's some of
+            If something feels hard — even if you can&apos;t name it — it matters. Here&apos;s some of
             what we can work through together.
           </p>
         </motion.div>
@@ -140,7 +140,7 @@ export default function ExpertiseCards() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-center text-ink-300 text-sm mt-6"
         >
-          Don't see your concern listed? Reach out anyway — you're always welcome to enquire.
+          Don&apos;t see your concern listed? Reach out anyway — you&apos;re always welcome to enquire.
         </motion.p>
       </div>
     </section>
