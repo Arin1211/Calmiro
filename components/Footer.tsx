@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const BOOKING_URL  = "https://form.jotform.com/261215540830044";
 const WHATSAPP_URL = "https://wa.me/918317434946";
-const EMAIL        = "hello@calmiro.com"; // replace with real email
+const EMAIL        = "calmiroin@gmail.com"; // replace with real email
 
 export default function Footer() {
   const year = new Date().getFullYear();

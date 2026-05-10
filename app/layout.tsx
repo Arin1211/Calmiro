@@ -28,15 +28,18 @@ export const metadata: Metadata = {
   },
   description:
     "A safe, private space for online therapy and emotional wellbeing counselling with Bhumika MU. Book a one-on-one session today — confidential, compassionate, and judgment-free.",
+  icons: {
+    icon: "/icon1.png",
+  },
   keywords: [
-    "online therapy",
-    "mental health counselling",
-    "emotional wellbeing",
-    "anxiety support",
-    "depression counselling",
-    "confidential therapy",
-    "Bhumika MU",
-    "Calmiro",
+  "online therapy",
+  "mental health counselling",
+  "emotional wellbeing",
+  "anxiety support",
+  "depression counselling",
+  "confidential therapy",
+  "Bhumika MU",
+  "Calmiro",
   ],
   authors: [{ name: "Bhumika MU" }],
   openGraph: {
