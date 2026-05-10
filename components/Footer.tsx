@@ -94,7 +94,9 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={`mailto:${EMAIL}`}
+                  href={`https://mail.google.com/mail/u/0/?to=${EMAIL}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-white/55 hover:text-white/90 transition-colors"
                 >
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
