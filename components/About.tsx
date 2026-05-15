@@ -107,7 +107,7 @@ export default function About() {
                         backgroundPosition: "top center",
                       }}
                       role="img"
-                      aria-label="Bhumika MU — Therapist & Emotional Wellbeing Counsellor"
+                      aria-label="Bhumika MU — Psychologist"
                     />
                     {/* Transparent overlay: blocks right-click, drag, and long-press */}
                     <div
@@ -130,9 +130,9 @@ export default function About() {
 
                   {/* Credentials */}
                   <div className="flex flex-wrap justify-center gap-2 mb-6">
-                    <Badge text="Licensed Counsellor" />
                     <Badge text="Online Therapy" />
                     <Badge text="Confidential Practice" />
+                    <Badge text="Queer Friendly" />
                   </div>
 
                   {/* Stats */}
