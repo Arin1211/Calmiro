@@ -126,7 +126,7 @@ export default function About() {
 
                 <div className="text-center mt-5">
                   <h3 className="font-serif text-2xl font-semibold text-ink-900 mb-1">Bhumika MU</h3>
-                  <p className="text-sage-600 text-sm font-medium mb-5">Therapist & Emotional Wellbeing Counsellor</p>
+                  <p className="text-sage-600 text-sm font-medium mb-5">Psychologist</p>
 
                   {/* Credentials */}
                   <div className="flex flex-wrap justify-center gap-2 mb-6">
