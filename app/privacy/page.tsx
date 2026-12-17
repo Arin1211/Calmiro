@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: { url: "/privacy", title: "Privacy Policy | Calmiro" },
 };
 
-const UPDATED = "26 November 2026";
+const UPDATED = "17 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
           <li><strong>Jotform</strong> for the booking form</li>
           <li><strong>WhatsApp</strong> and <strong>Gmail</strong> for messages and confirmations</li>
           <li><strong>Vercel</strong> to host this website</li>
-          {/* TODO: add your video-call platform (e.g. Google Meet / Zoom) */}
+          <li><strong>Google Meet</strong> or <strong>Zoom</strong> for video sessions</li>
         </ul>
         <p>Each of these handles data under its own privacy policy.</p>
       </section>
@@ -60,7 +60,6 @@ export default function PrivacyPage() {
       <section className="space-y-4 mb-10">
         <h2 className="font-serif text-2xl text-ink-900">How long we keep it & your rights</h2>
         <p>
-          {/* TODO: state your actual retention period for booking details and session notes. */}
           We keep your information only as long as needed to provide care and meet professional obligations. You can ask
           to see, correct or delete your personal data, or withdraw consent, by emailing us.
         </p>
