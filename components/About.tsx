@@ -183,7 +183,7 @@ export default function About() {
                 { icon: "🌱", title: "Warm & Non-judgmental", desc: "Every part of your experience is welcome." },
                 { icon: "🔒", title: "Fully Confidential",    desc: "Your privacy is sacred and absolute." },
                 { icon: "🧭", title: "Evidence-Informed",     desc: "Grounded, thoughtful therapeutic practice." },
-                { icon: "💬", title: "Accessible Online",      desc: "From wherever feels right for you." },
+                { icon: "💬", title: "Accessible Online",      desc: "Video sessions from anywhere in India." },
               ].map((p) => (
                 <div key={p.title} className="flex items-start gap-3 p-4 rounded-2xl bg-white/60 border border-ivory-200">
                   <span className="text-2xl leading-none mt-0.5" aria-hidden="true">{p.icon}</span>

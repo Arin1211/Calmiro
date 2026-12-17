@@ -158,7 +158,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full bg-sage-100/80 border border-sage-200 text-sage-600 text-sm font-medium"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-sage-400 animate-pulse" />
-              Online therapy · Private sessions
+              Online therapy in India · Private sessions
             </motion.div>
 
             {/* Headline */}
@@ -193,7 +193,8 @@ export default function Hero() {
               className="text-ink-500 text-base leading-relaxed mb-6 max-w-md"
             >
               Whatever you&apos;re carrying — anxiety, numbness, confusion, or just a quiet heaviness
-              you can&apos;t explain — this is a space where you can put it down. Together.
+              you can&apos;t explain — this is a space where you can put it down. Together. One-on-one
+              online counselling with psychologist Bhumika MU, from anywhere in India.
             </motion.p>
 
             {/* CTAs */}
