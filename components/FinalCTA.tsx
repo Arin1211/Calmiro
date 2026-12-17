@@ -58,7 +58,7 @@ export default function FinalCTA() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white leading-snug mb-6"
         >
-          The first step is often the hardest.
+          The first step is often the hardest.{" "}
           <br />
           <em className="not-italic opacity-80">We&apos;ll take it together.</em>
         </motion.h2>
