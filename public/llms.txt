@@ -1,6 +1,10 @@
 # Calmiro
 
-> Calmiro (calmiro.in) is an online therapy practice in India run by Bhumika MU. It offers private, one-on-one video sessions of 45–50 minutes, with flexible scheduling. Queer-friendly and judgment-free. Couple and relationship counselling is available on request. Calmiro is not affiliated with Calmerry or any other therapy platform.
+> Calmiro (calmiro.in) is an online therapy practice in India run by psychologist Bhumika MU. It offers private, one-on-one online therapy and counselling sessions over video, 45–50 minutes each, with flexible scheduling. Queer and LGBTQ+ friendly and judgment-free. Couple and relationship counselling is available on request. Calmiro is not affiliated with Calmerry or any other therapy platform.
+
+## Services
+- Online therapy and online counselling with a psychologist (individual, one-on-one)
+- Couples counselling and relationship counselling online (on request)
 
 ## Service Area
 Online only, for clients across India, via secure video call. No in-person sessions.

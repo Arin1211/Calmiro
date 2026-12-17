@@ -115,7 +115,7 @@ export default function ExpertiseCards() {
           </h2>
           <p className="text-ink-500 text-lg leading-relaxed">
             If something feels hard — even if you can&apos;t name it — it matters. Here&apos;s some of
-            what we can work through together.
+            what we can work through together in online therapy.
           </p>
         </motion.div>
 

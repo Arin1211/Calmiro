@@ -7,6 +7,12 @@ const JOB_TITLE = "Psychologist"; // pick ONE title that matches your qualificat
 const CREDENTIALS: string[] = []; // e.g. "M.Sc. Clinical Psychology, <University>", "RCI Reg. No. <number>"
 const SAME_AS: string[] = []; // e.g. LinkedIn, Google Business Profile, Practo, TherapyRoute, Instagram URLs
 
+const KNOWS_ABOUT = [
+  "Anxiety", "Depression", "Stress", "Overthinking", "Low mood", "Self-worth", "Self-doubt", "Relationships",
+  "Couples counselling", "Performance anxiety", "Emotional regulation", "Burnout", "Social anxiety",
+  "Career and life confusion", "Life transitions", "Adjustment issues", "LGBTQ+ friendly therapy",
+];
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -18,7 +24,7 @@ const schema = {
       logo: `${SITE}/images/new-logo_bg.png`,
       image: `${SITE}/opengraph-image`,
       description:
-        "Online therapy and emotional wellbeing counselling with Bhumika MU. Private, one-on-one video sessions of 45–50 minutes. Queer-friendly. Couple and relationship counselling on request.",
+        "Online therapy and counselling in India with psychologist Bhumika MU. Private, one-on-one video sessions of 45–50 minutes for anxiety, depression, stress, burnout and relationships. Queer and LGBTQ+ friendly. Couple and relationship counselling on request.",
       email: "calmiroin@gmail.com",
       telephone: "+918317434946",
       areaServed: { "@type": "Country", name: "India" },
@@ -26,11 +32,11 @@ const schema = {
       availableLanguage: "English",
       founder: { "@id": `${SITE}/#bhumika` },
       employee: { "@id": `${SITE}/#bhumika` },
-      serviceType: ["Online Therapy", "Mental Health Counselling", "Couple and Relationship Counselling"],
-      knowsAbout: [
-        "Anxiety", "Stress", "Overthinking", "Low mood and depression", "Self-worth", "Relationships",
-        "Performance anxiety", "Emotional regulation", "Burnout", "Social anxiety", "Life transitions",
+      serviceType: [
+        "Online Therapy", "Online Counselling", "Online Psychologist Consultation",
+        "Mental Health Counselling", "Couple and Relationship Counselling",
       ],
+      knowsAbout: KNOWS_ABOUT,
       ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
     },
     {
@@ -38,6 +44,8 @@ const schema = {
       "@id": `${SITE}/#bhumika`,
       name: "Bhumika MU",
       jobTitle: JOB_TITLE,
+      description: "Psychologist offering online therapy and counselling across India.",
+      knowsAbout: KNOWS_ABOUT,
       url: `${SITE}/#about`,
       worksFor: { "@id": `${SITE}/#practice` },
       ...(CREDENTIALS.length > 0 && {

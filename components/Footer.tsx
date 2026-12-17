@@ -29,7 +29,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-white/50 text-sm leading-relaxed max-w-xs">
-              Online therapy · Mental health support · Emotional wellbeing counselling
+              Online therapy & counselling in India · Mental health support · Emotional wellbeing
             </p>
             <p className="text-white/30 text-xs">
               A safe, private, judgment-free space with Bhumika MU.
