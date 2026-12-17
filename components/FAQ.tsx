@@ -1,45 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-
-const FAQS = [
-  {
-    q: "Is everything I share completely confidential?",
-    a: "Yes — completely. Everything discussed in our sessions remains strictly private. Your information is never shared, stored externally, or passed to any third party. What you share with Bhumika stays with Bhumika.",
-  },
-  {
-    q: "How do I book a session?",
-    a: "Simply click 'Book a Session' and fill in the short booking form. Bhumika will reach out over WhatsApp or email to confirm your slot and answer any questions before you begin.",
-  },
-  {
-    q: "Are sessions online? What do I need?",
-    a: "All sessions are conducted online via a secure, private video call. You just need a device with a camera and microphone, a stable internet connection, and a quiet space. No special software or downloads are required.",
-  },
-  {
-    q: "What if I don't know exactly what I'm feeling or why I need help?",
-    a: "That's completely okay — and honestly, very common. You don't need to have the words or a clear reason. Many people begin sessions simply feeling 'off' or overwhelmed without knowing why. Bhumika will help you explore and understand what you're going through, at your pace.",
-  },
-  {
-    q: "How long is each session?",
-    a: "Each session is 45 to 50 minutes. This is a focused, meaningful amount of time — enough to go deep without feeling rushed. Sessions are scheduled at a time that works for you.",
-  },
-  {
-    q: "Can I enquire anonymously before booking?",
-    a: "Yes. You can reach out on WhatsApp or email without sharing personal details. You're welcome to ask questions, express concerns, or simply say you're not sure — no commitment or explanation needed.",
-  },
-  {
-    q: "How often should I come to sessions?",
-    a: "There's no fixed rule. Many people start weekly and adjust from there. Some prefer fortnightly sessions. We'll figure out what feels right for you together — this is your process, and you set the pace.",
-  },
-  {
-    q: "Do you offer couple or relationship counselling?",
-    a: "Yes, relationship and couple counselling is available. If you and your partner (or someone close to you) are navigating relational difficulties, you're welcome to enquire about joint sessions. Please reach out to discuss what might work best.",
-  },
-];
+import { motion } from "framer-motion";
+import { faqs as FAQS } from "@/lib/faq";
 
 function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
   const [open, setOpen] = useState(false);
+  const answerId = `faq-answer-${index}`;
 
   return (
     <motion.div
@@ -49,10 +16,12 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       transition={{ duration: 0.5, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
       className="border-b border-ivory-200 last:border-0"
     >
+      <h3>
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full text-left py-5 flex items-start justify-between gap-4 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-400 focus-visible:ring-inset rounded-lg"
         aria-expanded={open}
+        aria-controls={answerId}
       >
         <span className="font-medium text-ink-800 text-[15px] leading-snug group-hover:text-ink-900 transition-colors">
           {q}
@@ -68,21 +37,19 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
           </svg>
         </motion.span>
       </button>
+      </h3>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="answer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="pb-5 text-ink-500 text-sm leading-relaxed max-w-2xl">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always rendered so answers are in the server HTML for crawlers; only height animates. */}
+      <motion.div
+        id={answerId}
+        role="region"
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="overflow-hidden"
+      >
+        <p className="pb-5 text-ink-500 text-sm leading-relaxed max-w-2xl">{a}</p>
+      </motion.div>
     </motion.div>
   );
 }

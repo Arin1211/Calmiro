@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizeCss: false,
   },
+  // public/index.html is a legacy static copy of the site; send it to the real homepage.
+  async redirects() {
+    return [{ source: "/index.html", destination: "/", permanent: true }];
+  },
 };
 
 export default nextConfig;
