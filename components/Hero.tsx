@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const BOOKING_URL  = "https://form.jotform.com/261215540830044";
@@ -167,9 +167,11 @@ export default function Hero() {
               className="font-serif text-3xl sm:text-4xl lg:text-[3rem] leading-[1.2] text-ink-900 mb-4"
             >
               {HEADLINE_WORDS.map((word, i) => (
+                <Fragment key={i}>
+                {/* Real space between words so crawlers read "Feeling overwhelmed", not "Feelingoverwhelmed" */}
+                {i > 0 && " "}
                 <motion.span
-                  key={i}
-                  className="inline-block mr-[0.28em]"
+                  className="inline-block"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
@@ -182,6 +184,7 @@ export default function Hero() {
                     <em className="not-italic text-gradient-sage">{word}</em>
                   ) : word}
                 </motion.span>
+                </Fragment>
               ))}
             </h1>
 
