@@ -44,6 +44,8 @@ export const metadata: Metadata = {
   "couples counselling online India",
   "LGBTQ+ friendly therapist India",
   "burnout therapy",
+  "anxiety support",
+  "depression counselling",
   "mental health counselling",
   "emotional wellbeing",
   "confidential therapy",
