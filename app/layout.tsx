@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Calmiro",
   },
   description:
-    "A safe, private space for online therapy and emotional wellbeing counselling with Bhumika MU. Book a one-on-one session today — confidential, compassionate, and judgment-free.",
+    "Private online therapy in India with psychologist Bhumika MU. One-on-one video sessions that are confidential, compassionate and judgment-free.",
   icons: {
     icon: "/icon1.png",
   },
